@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- API: host ASP.NET Core, endpoints, autenticação, hub SignalR e laço do agendador de alertas (pasta Realtime) e build do painel React (wwwroot). -->
+  <PropertyGroup>
+    <!-- Segredos de desenvolvimento (ver deploy/dev/configurar-banco-dev.ps1). No servidor: variáveis de ambiente. -->
+    <UserSecretsId>centralti-api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Roda como serviço do Windows no servidor (Etapa 13). -->
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Só para as ferramentas de migração (dotnet ef); não vai para a publicação. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CentralTI.Application\CentralTI.Application.csproj" />
+    <ProjectReference Include="..\CentralTI.Infrastructure\CentralTI.Infrastructure.csproj" />
+    <ProjectReference Include="..\CentralTI.Contracts\CentralTI.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

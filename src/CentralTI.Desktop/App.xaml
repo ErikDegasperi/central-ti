@@ -1,0 +1,172 @@
+﻿<Application x:Class="CentralTI.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <!-- Paleta própria do Central TI, a mesma do painel web, no visual de vidro (liquid glass): fundo em degradê azul e
+         superfícies translúcidas. Não existe cor de prioridade. -->
+    <Application.Resources>
+        <SolidColorBrush x:Key="Principal" Color="#1F5FBF" />
+        <SolidColorBrush x:Key="PrincipalEscuro" Color="#194E9E" />
+        <SolidColorBrush x:Key="Fundo" Color="#E9F0FA" />
+        <SolidColorBrush x:Key="Borda" Color="#C9D6EA" />
+        <SolidColorBrush x:Key="Texto" Color="#1B2430" />
+        <!-- Mais escuro desde 26/10/2026: os textos de informação ficavam apagados -->
+        <SolidColorBrush x:Key="TextoSuave" Color="#3F4B5E" />
+        <SolidColorBrush x:Key="Erro" Color="#B42318" />
+        <SolidColorBrush x:Key="Sucesso" Color="#1D7A46" />
+        <SolidColorBrush x:Key="Aguardando" Color="#9A5B05" />
+        <SolidColorBrush x:Key="AguardandoClaro" Color="#FDF1DC" />
+        <SolidColorBrush x:Key="SucessoClaro" Color="#E5F3EB" />
+        <!-- As respostas ao alerta, que não mudam a demanda, em tons claros (ajuste de 26/10/2026): "Não pegar" cinza e
+             "Lembrar em 1 hora" violeta, como no painel. -->
+        <SolidColorBrush x:Key="NeutroClaro" Color="#F1F4F8" />
+        <SolidColorBrush x:Key="NeutroBorda" Color="#D3DAE5" />
+        <SolidColorBrush x:Key="NeutroTexto" Color="#36425A" />
+        <SolidColorBrush x:Key="NeutroHover" Color="#E6EBF2" />
+        <SolidColorBrush x:Key="Adiar" Color="#6236C4" />
+        <SolidColorBrush x:Key="AdiarClaro" Color="#F0EAFD" />
+        <SolidColorBrush x:Key="AdiarBorda" Color="#D8CCF6" />
+        <SolidColorBrush x:Key="AdiarHover" Color="#E5DAFB" />
+        <SolidColorBrush x:Key="FundoDaDescricao" Color="#EEF3FA" />
+
+        <!-- Vidro -->
+        <LinearGradientBrush x:Key="FundoDegrade" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#D3E2F8" Offset="0" />
+            <GradientStop Color="#EAF1FB" Offset="0.55" />
+            <GradientStop Color="#DCE8F7" Offset="1" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="Vidro" Color="#85FFFFFF" />
+        <SolidColorBrush x:Key="VidroForte" Color="#BDFFFFFF" />
+        <SolidColorBrush x:Key="VidroBorda" Color="#C0FFFFFF" />
+        <LinearGradientBrush x:Key="Simbolo" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#3B7BE0" Offset="0" />
+            <GradientStop Color="#194E9E" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="BotaoPrincipalFundo" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#2A6CCC" Offset="0" />
+            <GradientStop Color="#1F5FBF" Offset="1" />
+        </LinearGradientBrush>
+        <!-- A barra dos alertas, em cima da fileira: o azul do Central TI, para se destacar dos pop-ups -->
+        <LinearGradientBrush x:Key="FundoDaBarra" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#2A6CCC" Offset="0" />
+            <GradientStop Color="#194E9E" Offset="1" />
+        </LinearGradientBrush>
+        <!-- O pop-up é sólido (legível sobre qualquer coisa que esteja na tela), com o tom do vidro -->
+        <LinearGradientBrush x:Key="FundoDoPopup" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FBFDFF" Offset="0" />
+            <GradientStop Color="#EDF3FC" Offset="1" />
+        </LinearGradientBrush>
+
+        <Style x:Key="CartaoDeVidro" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource Vidro}" />
+            <Setter Property="BorderBrush" Value="{StaticResource VidroBorda}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="18" />
+        </Style>
+
+        <Style x:Key="BotaoBase" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Fundo" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Fundo" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoPrincipal" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+            <Setter Property="Background" Value="{StaticResource BotaoPrincipalFundo}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource Principal}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrincipalEscuro}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BotaoSecundario" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+            <Setter Property="Background" Value="{StaticResource VidroForte}" />
+            <Setter Property="Foreground" Value="{StaticResource Texto}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Borda}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="White" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BotaoNeutro" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+            <Setter Property="Background" Value="{StaticResource NeutroClaro}" />
+            <Setter Property="Foreground" Value="{StaticResource NeutroTexto}" />
+            <Setter Property="BorderBrush" Value="{StaticResource NeutroBorda}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource NeutroHover}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BotaoAdiar" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+            <Setter Property="Background" Value="{StaticResource AdiarClaro}" />
+            <Setter Property="Foreground" Value="{StaticResource Adiar}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AdiarBorda}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AdiarHover}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Branco sobre a barra azul dos alertas -->
+        <Style x:Key="BotaoNaBarra" TargetType="Button" BasedOn="{StaticResource BotaoBase}">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="{StaticResource PrincipalEscuro}" />
+            <Setter Property="BorderBrush" Value="White" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E7EFFA" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Campos de texto arredondados, translúcidos; borda azul com o foco -->
+        <ControlTemplate x:Key="ModeloDoCampo" TargetType="Control">
+            <Border x:Name="Moldura" Background="{StaticResource VidroForte}" BorderBrush="{StaticResource Borda}" BorderThickness="1"
+                    CornerRadius="10" Padding="8,6">
+                <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter TargetName="Moldura" Property="BorderBrush" Value="{StaticResource Principal}" />
+                    <Setter TargetName="Moldura" Property="Background" Value="White" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <Style TargetType="TextBox">
+            <Setter Property="Template" Value="{StaticResource ModeloDoCampo}" />
+        </Style>
+        <Style TargetType="PasswordBox">
+            <Setter Property="Template" Value="{StaticResource ModeloDoCampo}" />
+        </Style>
+    </Application.Resources>
+</Application>

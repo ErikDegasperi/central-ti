@@ -1,0 +1,5 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domínio: regras e entidades. Não depende de nenhum outro projeto nem de frameworks de interface ou persistência. -->
+
+</Project>

@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Infraestrutura: persistência (EF Core + PostgreSQL, inclusive as consultas do agendador de alertas), hash de senha e relógio. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CentralTI.Application\CentralTI.Application.csproj" />
+  </ItemGroup>
+
+</Project>

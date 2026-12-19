@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Aplicativo Windows dos técnicos (WPF; a bandeja vem do Windows Forms). Depende só dos contratos; nunca do domínio. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyTitle>Central TI</AssemblyTitle>
+    <Product>Central TI</Product>
+    <!-- Chamadas ao Windows (LibraryImport): janela sem foco e ícones. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Ícone do executável e do atalho (Etapa 13; gerado por deploy\ferramentas\gerar-icone.ps1). -->
+    <ApplicationIcon>Recursos\centralti.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Tipos com o mesmo nome no WPF e no Windows Forms (Application, MessageBox...): valem os do WPF. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CentralTI.Contracts\CentralTI.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Endereço do servidor (o instalador grava o de produção). -->
+    <None Update="centralti.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CentralTI.Desktop.Tests" />
+    <InternalsVisibleTo Include="CentralTI.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CentralTI.Domain\CentralTI.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

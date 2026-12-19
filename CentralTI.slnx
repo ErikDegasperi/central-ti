@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CentralTI.Api/CentralTI.Api.csproj" />
+    <Project Path="src/CentralTI.Application/CentralTI.Application.csproj" />
+    <Project Path="src/CentralTI.Contracts/CentralTI.Contracts.csproj" />
+    <Project Path="src/CentralTI.Desktop/CentralTI.Desktop.csproj" />
+    <Project Path="src/CentralTI.Domain/CentralTI.Domain.csproj" />
+    <Project Path="src/CentralTI.Infrastructure/CentralTI.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CentralTI.Application.Tests/CentralTI.Application.Tests.csproj" />
+    <Project Path="tests/CentralTI.Desktop.Tests/CentralTI.Desktop.Tests.csproj" />
+    <Project Path="tests/CentralTI.Domain.Tests/CentralTI.Domain.Tests.csproj" />
+    <Project Path="tests/CentralTI.IntegrationTests/CentralTI.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

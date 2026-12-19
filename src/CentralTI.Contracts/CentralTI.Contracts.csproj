@@ -1,0 +1,5 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Contratos: DTOs e nomes de eventos compartilhados entre a API e o aplicativo Windows. Sem dependências. -->
+
+</Project>

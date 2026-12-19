@@ -1,0 +1,58 @@
+<Window x:Class="CentralTI.Desktop.Telas.PopupDeAlerta"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nova demanda" Width="380" Height="320"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" ShowActivated="False"
+        FontFamily="Segoe UI" FontSize="13" Background="{StaticResource FundoDoPopup}" Foreground="{StaticResource Texto}"
+        BorderBrush="{StaticResource Borda}" BorderThickness="1" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <!-- Pop-up próprio (RN-31, RN-32): sem roubar o foco, sempre visível; três ações desde 26/10/2026. Fundo sólido no
+         tom do vidro, para ficar legível sobre qualquer janela; cantos arredondados pelo Windows 11. Textos da demanda
+         como texto puro (RN-06). Desde 26/10/2026, os botões com a cor de cada ação, como no painel. -->
+    <DockPanel>
+        <Grid DockPanel.Dock="Top" Margin="14,12,14,0">
+            <Border Background="{StaticResource AguardandoClaro}" CornerRadius="10" Padding="10,3" HorizontalAlignment="Left">
+                <TextBlock x:Name="Cabecalho" Foreground="{StaticResource Aguardando}" FontWeight="Bold" FontSize="12" />
+            </Border>
+            <TextBlock x:Name="Numero" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource Texto}"
+                       FontWeight="Bold" FontSize="14" />
+        </Grid>
+
+        <StackPanel DockPanel.Dock="Bottom" Margin="14,0,14,12">
+            <TextBlock x:Name="Mensagem" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,8" Visibility="Collapsed" />
+            <Grid x:Name="Botoes">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Button Grid.ColumnSpan="2" Content="ASSUMIR" Tag="Assumir" Style="{StaticResource BotaoPrincipal}" Padding="12,9" FontSize="13"
+                        Margin="0,0,0,6" Click="Responder" />
+                <Button Grid.Row="1" Content="NÃO PEGAR" Tag="NaoPegar" Style="{StaticResource BotaoNeutro}" Margin="0,0,4,0" Click="Responder" />
+                <Button Grid.Row="1" Grid.Column="1" Content="LEMBRAR EM 1H" Tag="LembrarEm1Hora" Style="{StaticResource BotaoAdiar}" Margin="4,0,0,0" Click="Responder" />
+            </Grid>
+        </StackPanel>
+
+        <!-- Clicar no conteúdo abre a demanda no navegador padrão (RN-35). -->
+        <Border Padding="14,8,14,8" Background="Transparent" Cursor="Hand" ToolTip="Abrir a demanda no navegador"
+                MouseLeftButtonUp="AbrirNoNavegador">
+            <StackPanel>
+                <TextBlock x:Name="Titulo" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
+                           TextTrimming="CharacterEllipsis" MaxHeight="42" />
+                <TextBlock x:Name="Solicitante" TextTrimming="CharacterEllipsis" Margin="0,6,0,0" />
+                <TextBlock x:Name="Empresa" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                <!-- Onde atender e o ramal ou telefone (opcionais, desde 19/12/2026); some quando a demanda não tem nenhum. -->
+                <TextBlock x:Name="LocalEContato" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                <TextBlock x:Name="Situacao" Foreground="{StaticResource TextoSuave}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                <Border x:Name="CaixaDaDescricao" Background="{StaticResource FundoDaDescricao}" CornerRadius="8" Padding="9,5" Margin="0,8,0,0">
+                    <TextBlock x:Name="Descricao" Foreground="{StaticResource TextoSuave}" FontSize="12.5"
+                               TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="34" />
+                </Border>
+                <TextBlock x:Name="DicaDeAbrir" Text="Clique aqui para abrir a demanda no navegador" Foreground="{StaticResource Principal}"
+                           FontSize="12" Margin="0,8,0,0" />
+            </StackPanel>
+        </Border>
+    </DockPanel>
+</Window>

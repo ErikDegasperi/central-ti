@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Aplicação: casos de uso e interfaces (portas). Depende só do domínio. -->
+  <ItemGroup>
+    <ProjectReference Include="..\CentralTI.Domain\CentralTI.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
