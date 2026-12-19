@@ -17,7 +17,8 @@ Rede interna apenas, servidor Windows, PostgreSQL no servidor interno, sem acess
 - **19/12/2026, à noite (§00.3):** o **Local saiu do formulário**, filtros das encerradas numa barra só, **resumo da encerrada** no detalhe, explicações viraram o **(!) com balão** e uma varredura visual "premium" do painel (ver "Visual premium e (!)" abaixo). Os **dados de teste do banco de dev foram apagados** (backup em `%USERPROFILE%\.centralti\`).
 - Entre as Etapas 10 e 11, a pedido do usuário: **visual "vidro" (liquid glass)** no painel e no app, com o azul atual (ver "Painel web").
 - **Não há próxima etapa de desenvolvimento.** Falta a instalação real e os testes de aceite manuais nela (seção "Testes de aceite manuais" do guia).
-- **Primeiro commit em 19/12/2026**, a pedido do usuário, na `main`. Só commitar (e enviar ao GitHub) quando o usuário pedir.
+- **Primeiro commit em 19/12/2026** (`b854bc6`), a pedido do usuário, na `main`, enviado ao GitHub: repositório **privado** `ErikDegasperi/central-ti` (`origin`; credencial no Git Credential Manager, sem `gh`). Só commitar e enviar quando o usuário pedir.
+- **Manual de uso em PDF:** `docs/manual/manual-central-ti.pdf` (fonte `manual-central-ti.html`, capturas em `docs/manual/capturas/`). Mudou uma tela ou regra que o manual descreve → atualizar o HTML e gerar o PDF de novo com o Edge sem janela (comando no comentário do HTML).
 - Diário por etapa (feito, verificação, problemas, o que falta): `docs/implementacao.md`. **Atualizar a cada etapa.**
 - O usuário escreve pouco e aprova uma etapa de cada vez ("pode iniciar a etapa N"). Quando a divisão entre etapas não estiver nos documentos, escolher o corte mais simples, **dizer qual foi no início** e registrá-lo no diário.
 

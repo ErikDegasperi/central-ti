@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Central TI — Manual de uso</title>
+<!--
+  Fonte do manual em PDF (docs/manual/manual-central-ti.pdf). Para gerar de novo, com o Edge:
+  msedge --headless --no-pdf-header-footer --print-to-pdf="<pasta>\manual-central-ti.pdf" "file:///<pasta>/manual-central-ti.html"
+  As capturas ficam em docs/manual/capturas/.
+-->
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 17mm 20mm;
+    @bottom-left { content: "Central TI · Manual de uso"; font: 8.5pt "Segoe UI", sans-serif; color: #6b7689; }
+    @bottom-right { content: counter(page); font: 600 8.5pt "Segoe UI", sans-serif; color: #1f5fbf; }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  :root {
+    --azul: #1f5fbf;
+    --azul-escuro: #194e9e;
+    --azul-claro: #e7effa;
+    --texto: #1b2430;
+    --suave: #4a5568;
+    --borda: #d9e2ef;
+    --verde: #1d7a46;
+    --verde-claro: #e5f3eb;
+    --laranja: #9a5b05;
+    --laranja-claro: #fdf1dc;
+    --vermelho: #b42318;
+    --vermelho-claro: #fdecea;
+    --roxo: #6236c4;
+    --roxo-claro: #f0eafd;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: var(--texto);
+  }
+
+  /* Capa */
+  .capa {
+    height: 297mm;
+    padding: 34mm 24mm 22mm;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    background:
+      radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.22), transparent 38%),
+      radial-gradient(circle at 10% 90%, rgba(120, 170, 255, 0.35), transparent 45%),
+      linear-gradient(150deg, #2a6fd6 0%, #1f5fbf 45%, #163f86 100%);
+    break-after: page;
+  }
+  .capa__marca {
+    width: 26mm; height: 26mm;
+    border-radius: 7mm;
+    display: grid; place-items: center;
+    font-size: 28pt; font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .capa h1 { font-size: 40pt; line-height: 1.1; margin: 16mm 0 4mm; font-weight: 700; letter-spacing: -0.01em; }
+  .capa__sub { font-size: 17pt; margin: 0; opacity: 0.95; }
+  .capa__para {
+    margin-top: 14mm;
+    display: flex; gap: 3mm; flex-wrap: wrap;
+  }
+  .capa__para span {
+    padding: 1.6mm 4.5mm;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-size: 11pt;
+  }
+  .capa__resumo { margin-top: auto; font-size: 11.5pt; max-width: 135mm; opacity: 0.95; }
+  .capa__versao { margin-top: 8mm; font-size: 9.5pt; opacity: 0.8; }
+
+  /* Títulos */
+  h2 {
+    break-before: page;
+    font-size: 21pt;
+    color: var(--azul-escuro);
+    margin: 0 0 5mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid var(--azul-claro);
+    display: flex; align-items: center; gap: 4mm;
+  }
+  h2 .num {
+    flex: none;
+    width: 11mm; height: 11mm;
+    border-radius: 3mm;
+    background: var(--azul);
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 14pt;
+  }
+  h3 { font-size: 13.5pt; color: var(--texto); margin: 7mm 0 2mm; break-after: avoid; }
+  h3 + p { margin-top: 0; }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  strong { color: #111a26; }
+
+  /* Sumário */
+  .sumario h2 { break-before: auto; }
+  .sumario ol { list-style: none; padding: 0; counter-reset: s; }
+  .sumario > ol > li {
+    counter-increment: s;
+    padding: 3mm 0 3mm 13mm;
+    border-bottom: 1px solid var(--borda);
+    position: relative;
+    font-size: 12pt; font-weight: 600;
+  }
+  .sumario > ol > li::before {
+    content: counter(s);
+    position: absolute; left: 0; top: 2.4mm;
+    width: 8mm; height: 8mm; border-radius: 2.4mm;
+    background: var(--azul-claro); color: var(--azul);
+    display: grid; place-items: center; font-size: 10.5pt;
+  }
+  .sumario li ol { margin: 1.5mm 0 0; }
+  .sumario li li { font-size: 10pt; font-weight: 400; color: var(--suave); margin: 0; display: inline; }
+  .sumario li li + li::before { content: " · "; }
+
+  /* Figuras */
+  figure { margin: 4mm 0 5mm; break-inside: avoid; }
+  figure img {
+    display: block;
+    max-width: 100%;
+    border-radius: 3mm;
+    border: 1px solid var(--borda);
+    box-shadow: 0 1.5mm 5mm rgba(24, 48, 92, 0.12);
+  }
+  figure.estreita img { max-width: 92mm; margin: 0 auto; }
+  figure.media img { max-width: 120mm; margin: 0 auto; }
+  figure.janela img { max-width: 100mm; margin: 0 auto; }
+  figure.janela--menor img { max-width: 84mm; }
+  figcaption { font-size: 8.8pt; color: var(--suave); margin-top: 2mm; text-align: center; }
+  figcaption b { color: var(--azul); }
+
+  .lado-a-lado { display: grid; grid-template-columns: 1fr 72mm; gap: 7mm; align-items: start; }
+  .lado-a-lado figure { margin-top: 0; }
+
+  /* Caixas */
+  .caixa {
+    border-radius: 3mm;
+    padding: 3.5mm 4.5mm;
+    margin: 4mm 0;
+    background: var(--azul-claro);
+    border: 1px solid #c9daf3;
+    break-inside: avoid;
+  }
+  .caixa p:last-child, .caixa ul:last-child { margin-bottom: 0; }
+  .caixa__titulo { font-weight: 700; color: var(--azul-escuro); display: block; margin-bottom: 1mm; }
+  .caixa--atencao { background: var(--laranja-claro); border-color: #f1d9a8; }
+  .caixa--atencao .caixa__titulo { color: var(--laranja); }
+  .caixa--perigo { background: var(--vermelho-claro); border-color: #f3c6c1; }
+  .caixa--perigo .caixa__titulo { color: var(--vermelho); }
+
+  /* Fluxo */
+  .fluxo { display: flex; align-items: stretch; gap: 2mm; margin: 5mm 0 3mm; break-inside: avoid; }
+  .fluxo__passo {
+    flex: 1;
+    border-radius: 3mm;
+    padding: 3mm;
+    background: #f6f9fd;
+    border: 1px solid var(--borda);
+    font-size: 9.2pt;
+    line-height: 1.4;
+  }
+  .fluxo__passo b { display: block; font-size: 10pt; color: var(--azul-escuro); margin-bottom: 1mm; }
+  .fluxo__seta { align-self: center; color: var(--azul); font-weight: 700; font-size: 13pt; }
+
+  /* Selos e tabelas */
+  .selo {
+    display: inline-block;
+    padding: 0.4mm 2.6mm;
+    border-radius: 99px;
+    font-size: 8.8pt; font-weight: 600;
+    white-space: nowrap;
+  }
+  .selo--aguardando { background: var(--laranja-claro); color: var(--laranja); }
+  .selo--atendimento { background: var(--azul-claro); color: var(--azul); }
+  .selo--concluida { background: var(--verde-claro); color: var(--verde); }
+  .selo--cancelada { background: var(--vermelho-claro); color: var(--vermelho); }
+  .selo--adiar { background: var(--roxo-claro); color: var(--roxo); }
+  .selo--neutro { background: #eceff3; color: #56627a; }
+
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.6pt; break-inside: avoid; }
+  th {
+    text-align: left;
+    font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--suave);
+    padding: 2mm 2.5mm;
+    border-bottom: 1.5px solid var(--borda);
+  }
+  td { padding: 2.2mm 2.5mm; border-bottom: 1px solid #e8eef6; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.sim { color: var(--verde); font-weight: 700; text-align: center; }
+  td.nao { color: #a0aabb; text-align: center; }
+  th.centro { text-align: center; }
+
+  .botao-exemplo {
+    display: inline-block;
+    padding: 0.2mm 2.4mm;
+    border-radius: 1.6mm;
+    font-size: 8.8pt; font-weight: 600;
+    border: 1px solid var(--borda);
+    background: #fff;
+    white-space: nowrap;
+  }
+  .botao-exemplo--azul { background: var(--azul); color: #fff; border-color: var(--azul); }
+
+  .pergunta { break-inside: avoid; margin-bottom: 4mm; }
+  .pergunta b { display: block; color: var(--azul-escuro); margin-bottom: 0.6mm; }
+  .pergunta p { margin: 0; }
+
+  .icone-dica {
+    display: inline-grid; place-items: center;
+    width: 4.4mm; height: 4.4mm; border-radius: 50%;
+    background: var(--azul-claro); color: var(--azul);
+    font-weight: 700; font-size: 8pt; vertical-align: 0.2mm;
+    border: 1px solid #c9daf3;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<section class="capa">
+  <div class="capa__marca">TI</div>
+  <h1>Central TI</h1>
+  <p class="capa__sub">Manual de uso</p>
+  <div class="capa__para"><span>Recepção</span><span>Técnicos</span><span>Administrador</span></div>
+  <p class="capa__resumo">
+    A recepção registra o pedido, os técnicos livres recebem o alerta na hora
+    e o primeiro que assumir fica responsável. Tudo fica registrado, do pedido à conclusão.
+  </p>
+  <p class="capa__versao">Versão de 19 de dezembro de 2026</p>
+</section>
+
+<!-- ===================== SUMÁRIO ===================== -->
+<section class="sumario">
+  <h2>Sumário</h2>
+  <ol>
+    <li>Como o Central TI funciona
+      <ol><li>o caminho de uma demanda</li><li>os estados</li><li>os perfis</li><li>painel e app</li></ol></li>
+    <li>Primeiros passos
+      <ol><li>entrar no painel</li><li>a tela</li><li>o ícone (!)</li><li>senha</li></ol></li>
+    <li>Recepção
+      <ol><li>criar uma demanda</li><li>acompanhar a fila</li><li>corrigir os dados</li><li>concluir, devolver e cancelar</li><li>cobranças</li><li>encerradas</li><li>detalhe de uma encerrada</li></ol></li>
+    <li>Técnicos
+      <ol><li>o app do Windows</li><li>quando chega uma demanda</li><li>a bandeja</li><li>quedas de conexão</li><li>o técnico no painel</li><li>concluir</li></ol></li>
+    <li>Administrador
+      <ol><li>usuários</li><li>configuração</li><li>administrador que atende</li></ol></li>
+    <li>Em telas menores</li>
+    <li>Perguntas frequentes</li>
+    <li>Quem pode fazer o quê</li>
+  </ol>
+</section>
+
+<!-- ===================== 1 ===================== -->
+<h2><span class="num">1</span>Como o Central TI funciona</h2>
+
+<p>
+  O Central TI organiza os pedidos de suporte de TI. Em vez de a recepção procurar um técnico pessoalmente,
+  ela registra o pedido no sistema (a <strong>demanda</strong>) e todos os técnicos disponíveis são avisados no mesmo instante.
+</p>
+
+<h3>O caminho de uma demanda</h3>
+<div class="fluxo">
+  <div class="fluxo__passo"><b>1. Criar</b>A recepção registra o título, a empresa e quem pediu.</div>
+  <div class="fluxo__seta">›</div>
+  <div class="fluxo__passo"><b>2. Alertar</b>Os técnicos livres recebem um aviso com som no computador.</div>
+  <div class="fluxo__seta">›</div>
+  <div class="fluxo__passo"><b>3. Assumir</b>O primeiro que clicar em ASSUMIR fica responsável.</div>
+  <div class="fluxo__seta">›</div>
+  <div class="fluxo__passo"><b>4. Atender</b>O técnico resolve o problema.</div>
+  <div class="fluxo__seta">›</div>
+  <div class="fluxo__passo"><b>5. Concluir</b>Com valor e solução, se quiser. Vai para a cobrança.</div>
+</div>
+<p>
+  Enquanto ninguém assume, o alerta se repete de tempos em tempos (a cada 5 minutos, se o administrador não mudar).
+  Duas pessoas nunca ficam com a mesma demanda: se duas clicarem em ASSUMIR quase juntas, só a primeira fica com ela,
+  e a outra vê o aviso de que a demanda já foi assumida.
+</p>
+
+<h3>Os estados de uma demanda</h3>
+<table>
+  <tr><th style="width: 38mm">Estado</th><th>O que significa</th></tr>
+  <tr><td><span class="selo selo--aguardando">Aguardando atendimento</span></td><td>Ninguém assumiu ainda. Os técnicos livres continuam sendo alertados.</td></tr>
+  <tr><td><span class="selo selo--atendimento">Em atendimento</span></td><td>Um técnico assumiu e está cuidando dela.</td></tr>
+  <tr><td><span class="selo selo--concluida">Concluída</span></td><td>O problema foi resolvido. É um estado final.</td></tr>
+  <tr><td><span class="selo selo--cancelada">Cancelada</span></td><td>O pedido não vai mais ser atendido (por exemplo, foi aberto por engano). É um estado final.</td></tr>
+</table>
+<div class="caixa">
+  <span class="caixa__titulo">Nada se perde</span>
+  <p>
+    Uma demanda nunca é apagada e não volta a ser aberta depois de concluída ou cancelada. Cada passo
+    (quem criou, quem assumiu, quem corrigiu, quem concluiu) fica guardado na <strong>linha do tempo</strong> da demanda,
+    com o nome da pessoa e o horário.
+  </p>
+</div>
+
+<h3>Os perfis</h3>
+<table>
+  <tr><th style="width: 32mm">Perfil</th><th>O que faz no dia a dia</th></tr>
+  <tr><td><strong>Recepção</strong></td><td>Cria as demandas, acompanha a fila, corrige dados, devolve à fila, conclui, cancela e cuida das cobranças. <strong>Não recebe alertas.</strong></td></tr>
+  <tr><td><strong>Técnico</strong></td><td>Recebe os alertas, assume, atende e conclui as próprias demandas. Não cria, não devolve e não cancela: nesses casos, avisa a recepção.</td></tr>
+  <tr><td><strong>Administrador</strong></td><td>Tudo o que a recepção faz, mais o cadastro de usuários e a configuração. Se tiver <strong>Atende demandas</strong> ligado, também recebe alertas e atende como técnico.</td></tr>
+</table>
+
+<h3>Painel e app</h3>
+<ul>
+  <li><strong>Painel</strong>: o site do Central TI, aberto no navegador. Todos usam: é onde se cria, acompanha, conclui e consulta.</li>
+  <li><strong>App do Windows</strong>: fica ao lado do relógio do Windows, nos computadores de quem atende. É ele que mostra o alerta com som quando chega uma demanda.</li>
+</ul>
+
+<!-- ===================== 2 ===================== -->
+<h2><span class="num">2</span>Primeiros passos</h2>
+
+<h3>Entrar no painel</h3>
+<p>
+  Abra o navegador e digite o endereço do Central TI que a TI informar. Entre com o seu <strong>login</strong> e a sua <strong>senha</strong>.
+</p>
+<figure class="media">
+  <img src="capturas/01-entrar.png" alt="Tela de entrada do painel">
+  <figcaption><b>Figura 1.</b> Tela de entrada.</figcaption>
+</figure>
+<p>
+  <strong>Manter conectado</strong> deixa você entrar direto por 30 dias neste navegador. Use só no seu computador,
+  nunca num computador compartilhado. Para sair, clique em <strong>Sair</strong>, no canto de cima.
+</p>
+
+<h3>A tela</h3>
+<ul>
+  <li><strong>Menu à esquerda</strong>: Nova demanda, Fila, Cobranças e Encerradas (o técnico vê Fila e Encerradas; o administrador vê também Usuários e Configuração).</li>
+  <li><strong>Barra de cima</strong>: o selo <span class="selo selo--concluida">Conectado</span> mostra que a tela está se atualizando sozinha. Não é preciso recarregar a página. Se aparecer “Reconectando”, aguarde: o painel volta sozinho.</li>
+  <li><strong>Horários</strong>: o sistema usa o relógio do servidor, não o do seu computador.</li>
+</ul>
+
+<h3>O ícone (!)</h3>
+<p>
+  As explicações de cada tela e de cada campo ficam no ícone <span class="icone-dica">!</span> ao lado do título.
+  Passe o mouse sobre ele (ou toque nele) para ver como aquela parte funciona.
+</p>
+<figure>
+  <img src="capturas/03-dica-da-fila.png" alt="Balão de explicação da fila">
+  <figcaption><b>Figura 2.</b> O balão do (!) explicando a fila.</figcaption>
+</figure>
+
+<h3>Senha</h3>
+<p>
+  A senha tem no mínimo 5 caracteres. Esqueceu? Peça ao administrador: ele define uma senha nova para você.
+  Errar a senha muitas vezes seguidas faz o sistema pedir alguns minutos de espera antes de tentar de novo.
+</p>
+
+<!-- ===================== 3 ===================== -->
+<h2><span class="num">3</span>Recepção</h2>
+
+<h3>Criar uma demanda</h3>
+<p>Clique em <span class="botao-exemplo botao-exemplo--azul">+ Nova demanda</span>, no alto do menu, e preencha:</p>
+<ul>
+      <li><strong>Título</strong> (obrigatório): o problema em poucas palavras. Ex.: “Impressora do financeiro não imprime”.</li>
+      <li><strong>Empresa</strong> (obrigatória): de qual empresa ou cliente é o pedido.</li>
+      <li><strong>Solicitante</strong> (obrigatório): quem pediu.</li>
+      <li><strong>Contato</strong> (opcional): ramal ou telefone de quem pediu.</li>
+      <li><strong>Descrição</strong> (opcional): detalhes que ajudam o técnico.</li>
+    </ul>
+    <p>
+      Clique em <strong>Criar demanda</strong>. Na mesma hora, todos os técnicos livres recebem o alerta.
+      Quem já está com uma demanda em atendimento só volta a receber alertas depois de concluí-la.
+    </p>
+<figure class="janela">
+  <img src="capturas/04-nova-demanda.png" alt="Janela de nova demanda">
+  <figcaption><b>Figura 3.</b> Nova demanda. O (!) de cada campo explica o que preencher.</figcaption>
+</figure>
+
+<h3>Acompanhar a fila</h3>
+<p>
+  A <strong>Fila</strong> é um quadro com três colunas: <span class="selo selo--aguardando">Aguardando atendimento</span>,
+  <span class="selo selo--atendimento">Em atendimento</span> e <span class="selo selo--concluida">Concluídas hoje</span>.
+  Cada cartão mostra o número, o título, a empresa, o solicitante, o contato e há quanto tempo está naquela situação
+  (por exemplo, “Aguardando desde 14:32 · 12 min”). Demanda aguardando há 15 minutos ou mais fica destacada.
+</p>
+<figure>
+  <img src="capturas/02-fila-recepcao.png" alt="Fila da recepção">
+  <figcaption><b>Figura 4.</b> A fila vista pela recepção.</figcaption>
+</figure>
+<ul>
+  <li><strong>Clique no cartão</strong> para abrir a demanda, com todos os dados e a linha do tempo.</li>
+  <li><strong>Arraste o cartão</strong> para agir mais rápido: de Em atendimento para <strong>Concluídas</strong> (concluir), de volta para <strong>Aguardando</strong> (devolver) ou para a <strong>lixeira</strong> (cancelar). Antes de valer, o sistema pede a confirmação.</li>
+</ul>
+
+<h3>Corrigir os dados</h3>
+<p>
+  Digitou algo errado? Abra a demanda e clique em <strong>Corrigir dados</strong>. Dá para corrigir enquanto ela está
+  aguardando ou em atendimento. Ninguém é alertado de novo, e a correção fica na linha do tempo com o antes e o depois.
+</p>
+
+<h3>Concluir, devolver e cancelar</h3>
+<table>
+  <tr><th style="width: 36mm">Ação</th><th>Quando usar</th></tr>
+  <tr><td><span class="selo selo--concluida">Concluir</span></td><td>O técnico resolveu, mas não concluiu no sistema. Dá para informar o valor e como foi resolvido.</td></tr>
+  <tr><td><span class="selo selo--aguardando">Devolver à fila</span></td><td>O técnico não vai conseguir terminar (saiu, precisa de outra pessoa). A demanda volta a aguardar e todos os técnicos livres são alertados de novo, inclusive o anterior.</td></tr>
+  <tr><td><span class="selo selo--cancelada">Cancelar demanda</span></td><td>O pedido não precisa mais ser atendido. Pode ser feito aguardando ou em atendimento.</td></tr>
+</table>
+<p>Devolver e cancelar aceitam um <strong>motivo</strong> (opcional), que fica na linha do tempo.</p>
+<div class="caixa caixa--perigo">
+  <span class="caixa__titulo">Cancelar não tem volta</span>
+  <p>Demanda cancelada ou concluída não pode ser reaberta. Se precisar, crie uma demanda nova.</p>
+</div>
+
+<h3>Cobranças</h3>
+<p>
+  Toda demanda concluída entra em <strong>Cobranças</strong>, na coluna <span class="selo selo--aguardando">A cobrar</span>.
+  Depois de cobrar o cliente, arraste o cartão para <span class="selo selo--concluida">Cobrança realizada</span> (ou use o botão verde do cartão).
+  Errou? Dá para voltar o cartão para “A cobrar”. Cada coluna mostra a soma dos valores.
+</p>
+<figure>
+  <img src="capturas/09-cobrancas.png" alt="Tela de cobranças">
+  <figcaption><b>Figura 5.</b> Cobranças: a cobrar e cobrança realizada.</figcaption>
+</figure>
+<div class="caixa">
+  <span class="caixa__titulo">Aviso de nova cobrança</span>
+  <p>
+    Quando alguém conclui uma demanda, a recepção e o administrador veem um aviso pequeno no canto da tela, com um som curto.
+    O navegador só libera o som depois do primeiro clique na página: ao abrir o painel, clique em qualquer lugar.
+  </p>
+</div>
+
+<h3>Encerradas</h3>
+<p>
+  Em <strong>Encerradas</strong> você consulta tudo o que já foi concluído ou cancelado. Os filtros ficam numa barra só:
+</p>
+<ul>
+  <li><strong>Busca</strong>: procura no título, na descrição, no solicitante, na empresa, no contato e na solução. A lista se atualiza enquanto você digita.</li>
+  <li><strong>Responsável</strong>: só as demandas de um técnico.</li>
+  <li><strong>Período</strong>: Tudo, Hoje, 7 dias, 30 dias, Este mês ou <strong>Personalizado</strong> (escolha as datas de início e fim).</li>
+  <li><strong>Status</strong>: Todas, Concluídas ou Canceladas.</li>
+</ul>
+<p>
+  O topo do resultado mostra quantas demandas foram encontradas e a <strong>soma dos valores</strong>. São 50 por página.
+  <strong>Limpar filtros</strong> volta tudo ao começo. Ao abrir uma demanda e clicar em <strong>Voltar</strong>, os filtros continuam como estavam.
+</p>
+<figure>
+  <img src="capturas/05-encerradas.png" alt="Consulta de encerradas">
+  <figcaption><b>Figura 6.</b> Consulta das encerradas.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/06-encerradas-filtradas.png" alt="Encerradas com filtros">
+  <figcaption><b>Figura 7.</b> Com filtros: busca, responsável, período e status.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/06b-encerradas-personalizado.png" alt="Período personalizado">
+  <figcaption><b>Figura 8.</b> Período personalizado, com as datas de início e fim.</figcaption>
+</figure>
+
+<h3>Detalhe de uma encerrada</h3>
+<p>
+  Ao abrir uma demanda encerrada, o topo mostra um <strong>resumo</strong>: quem concluiu (ou cancelou) e quando,
+  o tempo total desde a abertura, o tempo de atendimento, o valor, a situação da cobrança e como foi resolvido
+  (ou o motivo do cancelamento). Abaixo ficam a descrição, a linha do tempo completa e os dados da demanda.
+</p>
+<figure>
+  <img src="capturas/07-detalhe-concluida.png" alt="Detalhe de uma demanda concluída">
+  <figcaption><b>Figura 9.</b> Demanda concluída: resumo, linha do tempo e dados.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/08-detalhe-cancelada.png" alt="Detalhe de uma demanda cancelada">
+  <figcaption><b>Figura 10.</b> Demanda cancelada, com o motivo.</figcaption>
+</figure>
+
+<!-- ===================== 4 ===================== -->
+<h2><span class="num">4</span>Técnicos</h2>
+<p>
+  O técnico trabalha com o <strong>app do Windows</strong>, que avisa quando chega uma demanda, e com o <strong>painel</strong>,
+  onde vê os detalhes e conclui. Esta parte também vale para o administrador com “Atende demandas” ligado.
+</p>
+
+<h3>O app do Windows</h3>
+<div class="lado-a-lado">
+  <div>
+    <p>
+      A TI instala o app uma vez em cada computador. Ele abre sozinho quando o Windows liga e fica na
+      <strong>bandeja</strong>, ao lado do relógio.
+    </p>
+    <p>
+      Na primeira vez, entre com o mesmo login e senha do painel. Marque <strong>Lembrar a senha neste computador</strong>
+      para o app entrar sozinho das próximas vezes (só no seu computador).
+    </p>
+    <p>
+      Com o app conectado, pode fechar a janela: ele continua na bandeja e avisa quando chegar uma demanda.
+      <strong>Abrir o painel</strong> abre o site já com você conectado. <strong>Sair da conta</strong> desconecta e esquece a senha lembrada.
+    </p>
+  </div>
+  <figure>
+    <img src="capturas/app-01-entrar.png" alt="Entrada do app">
+    <figcaption><b>Figura 11.</b> Entrada do app.</figcaption>
+  </figure>
+</div>
+<div class="lado-a-lado">
+  <figure>
+    <img src="capturas/app-02-conectado.png" alt="App conectado">
+    <figcaption><b>Figura 12.</b> App conectado.</figcaption>
+  </figure>
+  <figure>
+    <img src="capturas/app-03-resumo.png" alt="Resumo ao conectar">
+    <figcaption><b>Figura 13.</b> Resumo ao conectar.</figcaption>
+  </figure>
+</div>
+<p>
+  Cada vez que o app se conecta, aparece um <strong>resumo</strong> com quantas demandas estão aguardando e quantas estão com você.
+</p>
+
+<h3>Quando chega uma demanda</h3>
+<div class="lado-a-lado">
+  <div>
+    <p>
+      Aparece um <strong>alerta</strong> no canto da tela, com som. Ele não tira o foco do que você está fazendo:
+      se estiver digitando, continue. O alerta mostra o número, o título, o solicitante, a empresa, o contato e a descrição.
+    </p>
+    <ul>
+      <li><span class="botao-exemplo botao-exemplo--azul">ASSUMIR</span> a demanda passa a ser sua. Os outros alertas fecham, e você não recebe novos até concluir.</li>
+      <li><span class="botao-exemplo">NÃO PEGAR</span> registra que você não vai pegar <em>agora</em>. A demanda continua alertando nas próximas repetições.</li>
+      <li><span class="botao-exemplo" style="color: #6236c4">LEMBRAR EM 1H</span> só você deixa de ser alertado sobre ela por 1 hora.</li>
+      <li><strong>Clique no texto</strong> do alerta para abrir a demanda no navegador.</li>
+    </ul>
+    <p>
+      Com vários alertas, eles ficam numa fileira, e uma barra no alto mostra quantos estão abertos.
+      <strong>NÃO PEGAR TODOS</strong> responde “não pegar” a todos de uma vez.
+    </p>
+    <p>
+      Se outra pessoa assumir antes, o alerta fecha sozinho. Se você clicar em ASSUMIR depois dela,
+      o app avisa quem ficou com a demanda.
+    </p>
+  </div>
+  <figure>
+    <img src="capturas/app-04-popups.png" alt="Alertas de nova demanda">
+    <figcaption><b>Figura 14.</b> Dois alertas e a barra “Não pegar todos”.</figcaption>
+  </figure>
+</div>
+
+<h3>A bandeja</h3>
+<p>Clique com o botão direito no ícone do Central TI, ao lado do relógio:</p>
+<ul>
+  <li><strong>Abrir o Central TI</strong>: mostra a janela do app.</li>
+  <li><strong>Silenciar por 1 hora</strong>: os alertas continuam aparecendo, só que sem som. Clique de novo para religar antes.</li>
+  <li><strong>Iniciar com o Windows</strong>: liga ou desliga a abertura automática (deixe ligado).</li>
+  <li><strong>Sair</strong>: fecha o app. Sem o app aberto, você <strong>não recebe alertas</strong>.</li>
+</ul>
+<p>Passe o mouse sobre o ícone para ver a situação: conectado, sem conexão (tentando reconectar) ou esperando você entrar.</p>
+
+<h3>Quedas de conexão</h3>
+<p>
+  Se a rede cair ou o computador entrar em suspensão, o app tenta reconectar sozinho, sem parar. Quando volta, ele confere a fila,
+  fecha os alertas que já não valem e mostra <strong>um</strong> resumo. Se você clicou num botão durante a queda,
+  o app confere se a ação foi registrada antes de mostrar o resultado: nada é feito em dobro.
+</p>
+
+<h3>O técnico no painel</h3>
+<p>
+  No painel, o técnico vê a mesma fila. Na coluna Em atendimento, <strong>Só as minhas</strong> mostra só as suas.
+  Dá para assumir arrastando um cartão de Aguardando para Em atendimento, e concluir arrastando as suas para Concluídas.
+  Quando chega uma demanda, o painel mostra um aviso discreto, sem som (o som fica com o app).
+</p>
+<figure>
+  <img src="capturas/10-fila-tecnico.png" alt="Fila do técnico">
+  <figcaption><b>Figura 15.</b> A fila vista por um técnico.</figcaption>
+</figure>
+<figure>
+  <img src="capturas/11-detalhe-em-atendimento.png" alt="Demanda em atendimento">
+  <figcaption><b>Figura 16.</b> Uma demanda em atendimento, aberta pelo técnico responsável.</figcaption>
+</figure>
+
+<h3>Concluir</h3>
+<p>
+      Terminou? Abra a demanda e clique em <strong>Concluir</strong> (ou arraste o cartão para Concluídas). Dois campos opcionais:
+    </p>
+    <ul>
+      <li><strong>Valor do chamado (R$)</strong>: entra na soma das encerradas e das cobranças.</li>
+      <li><strong>Como foi resolvido</strong>: fica no resumo da demanda e pode ser encontrado pela busca das encerradas.</li>
+    </ul>
+    <p>
+      Depois de concluir, você volta a receber alertas. Se não puder terminar, <strong>avise a recepção</strong>:
+      ela devolve a demanda à fila ou a cancela.
+    </p>
+<figure class="janela janela--menor">
+  <img src="capturas/12-concluir.png" alt="Janela de conclusão">
+  <figcaption><b>Figura 17.</b> Concluir, com valor e solução.</figcaption>
+</figure>
+
+<!-- ===================== 5 ===================== -->
+<h2><span class="num">5</span>Administrador</h2>
+<p>
+  O administrador faz tudo o que a recepção faz e, além disso, cuida dos usuários e da configuração.
+</p>
+
+<h3>Usuários</h3>
+<p>Em <strong>Usuários</strong>, clique em <span class="botao-exemplo botao-exemplo--azul">+ Novo usuário</span> e informe nome, login, senha (mínimo de 5 caracteres) e perfil.</p>
+<figure>
+  <img src="capturas/14-usuarios.png" alt="Lista de usuários">
+  <figcaption><b>Figura 18.</b> Usuários.</figcaption>
+</figure>
+<ul>
+  <li><strong>Editar</strong>: muda o nome, o login, o perfil e o “Atende demandas”.</li>
+  <li><strong>Senha</strong>: define uma senha nova (para quem esqueceu). A pessoa é desconectada e entra com a senha nova.</li>
+  <li><strong>Desativar</strong>: a pessoa não entra mais, e as conexões dela caem na hora. Nada é apagado: o nome continua no histórico. <strong>Reativar</strong> desfaz.</li>
+</ul>
+<figure class="janela">
+  <img src="capturas/15-novo-usuario.png" alt="Novo usuário">
+  <figcaption><b>Figura 19.</b> Novo usuário, com o (!) do perfil aberto.</figcaption>
+</figure>
+
+<h3>Configuração</h3>
+<p>
+  Em <strong>Configuração</strong>, o <strong>intervalo de repetição</strong> define de quantos em quantos minutos uma demanda que ninguém
+  assumiu volta a alertar os técnicos livres (de 1 a 60; o padrão é 5). Ao salvar, as próximas repetições já seguem o valor novo.
+</p>
+<figure>
+  <img src="capturas/16-configuracao.png" alt="Configuração">
+  <figcaption><b>Figura 20.</b> Configuração do intervalo de repetição.</figcaption>
+</figure>
+
+<h3>Administrador que atende</h3>
+<p>
+  Ligue <strong>Atende demandas</strong> no seu usuário para receber alertas e assumir demandas como um técnico
+  (só o administrador tem essa opção). Instale também o app do Windows no seu computador.
+</p>
+<figure>
+  <img src="capturas/17-detalhe-admin.png" alt="Demanda vista pelo administrador">
+  <figcaption><b>Figura 21.</b> Demanda em atendimento vista pelo administrador: corrigir dados, concluir, devolver à fila ou cancelar.</figcaption>
+</figure>
+
+<!-- ===================== 6 ===================== -->
+<h2><span class="num">6</span>Em telas menores</h2>
+<div class="lado-a-lado">
+  <div>
+    <p>
+      O painel se ajusta a telas estreitas, como a de um tablet ou celular conectado à rede da empresa:
+      o menu vai para o alto e as colunas ficam uma embaixo da outra.
+    </p>
+    <p>
+      Os alertas com som continuam sendo do app do Windows.
+    </p>
+  </div>
+  <figure>
+    <img src="capturas/13-tela-estreita.png" alt="Painel em tela estreita">
+    <figcaption><b>Figura 22.</b> O painel numa tela estreita.</figcaption>
+  </figure>
+</div>
+
+<!-- ===================== 7 ===================== -->
+<h2><span class="num">7</span>Perguntas frequentes</h2>
+
+<div class="pergunta"><b>Dois técnicos clicaram em ASSUMIR ao mesmo tempo. Quem fica?</b>
+  <p>O primeiro que o servidor registrar. O outro vê o aviso de que a demanda já foi assumida, com o nome de quem ficou com ela.</p></div>
+<div class="pergunta"><b>Não estou recebendo alertas. O que conferir?</b>
+  <p>Veja se o app está aberto e conectado (passe o mouse no ícone da bandeja). Lembre que quem está com uma demanda em atendimento não recebe alertas até concluí-la, e que “Lembrar em 1h” pausa os alertas daquela demanda só para você. Se o som sumiu, veja se o app não está silenciado.</p></div>
+<div class="pergunta"><b>Cliquei em “Não pegar”. A demanda some para mim?</b>
+  <p>Não. O alerta fecha, mas volta na próxima repetição enquanto ninguém assumir.</p></div>
+<div class="pergunta"><b>Criei a demanda com um erro.</b>
+  <p>Abra a demanda e use “Corrigir dados”, enquanto ela estiver aguardando ou em atendimento.</p></div>
+<div class="pergunta"><b>Concluí ou cancelei por engano.</b>
+  <p>Não dá para reabrir. Crie uma demanda nova e explique o caso na descrição. O histórico da antiga continua guardado.</p></div>
+<div class="pergunta"><b>Posso apagar uma demanda?</b>
+  <p>Não. O que não vai ser atendido é cancelado. Assim o histórico fica completo.</p></div>
+<div class="pergunta"><b>O técnico precisa sair e não terminou a demanda.</b>
+  <p>Ele avisa a recepção, que usa “Devolver à fila”. Todos os técnicos livres são alertados de novo.</p></div>
+<div class="pergunta"><b>Esqueci a senha.</b>
+  <p>Peça ao administrador. Em Usuários, ele clica em “Senha” no seu nome e define uma nova.</p></div>
+<div class="pergunta"><b>Uma pessoa saiu da empresa.</b>
+  <p>O administrador a desativa em Usuários. Ela não entra mais, e o nome dela continua nas demandas antigas.</p></div>
+<div class="pergunta"><b>A rede caiu. Perdi alguma coisa?</b>
+  <p>Não. O painel e o app voltam sozinhos e mostram a situação atual. O app mostra um resumo do que está aguardando e do que está com você.</p></div>
+<div class="pergunta"><b>O horário mostrado é diferente do relógio do meu computador.</b>
+  <p>O Central TI usa o relógio do servidor, para que todos vejam o mesmo horário.</p></div>
+
+<!-- ===================== 8 ===================== -->
+<h2><span class="num">8</span>Quem pode fazer o quê</h2>
+<table>
+  <tr><th>Ação</th><th class="centro" style="width: 26mm">Recepção</th><th class="centro" style="width: 26mm">Técnico</th><th class="centro" style="width: 30mm">Administrador</th></tr>
+  <tr><td>Criar demanda</td><td class="sim">✓</td><td class="nao">—</td><td class="sim">✓</td></tr>
+  <tr><td>Receber alertas, assumir, não pegar, lembrar em 1h</td><td class="nao">—</td><td class="sim">✓</td><td class="sim">✓ <span style="font-weight: 400; color: #4a5568">se atende</span></td></tr>
+  <tr><td>Concluir</td><td class="sim">✓</td><td class="sim">✓ <span style="font-weight: 400; color: #4a5568">as suas</span></td><td class="sim">✓</td></tr>
+  <tr><td>Corrigir dados</td><td class="sim">✓</td><td class="nao">—</td><td class="sim">✓</td></tr>
+  <tr><td>Devolver à fila</td><td class="sim">✓</td><td class="nao">—</td><td class="sim">✓</td></tr>
+  <tr><td>Cancelar demanda</td><td class="sim">✓</td><td class="nao">—</td><td class="sim">✓</td></tr>
+  <tr><td>Cobranças</td><td class="sim">✓</td><td class="nao">—</td><td class="sim">✓</td></tr>
+  <tr><td>Consultar encerradas e linha do tempo</td><td class="sim">✓</td><td class="sim">✓</td><td class="sim">✓</td></tr>
+  <tr><td>Usuários e configuração</td><td class="nao">—</td><td class="nao">—</td><td class="sim">✓</td></tr>
+</table>
+
+<div class="caixa">
+  <span class="caixa__titulo">Para a TI</span>
+  <p>
+    A instalação do servidor, do banco de dados e do app nos computadores está no guia
+    <strong>docs/instalacao-servidor-windows.md</strong>, no repositório do projeto, com o backup e a restauração.
+  </p>
+</div>
+
+</body>
+</html>
